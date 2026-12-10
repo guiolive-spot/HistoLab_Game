@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HistoLab</title>
+<meta name="description" content="HistoLab: jogo educativo que leva o aluno da biópsia ao diagnóstico, apresentando a prática da histologia: coleta, fixação, processamento, microtomia, coloração, microscopia e interpretação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* VOICE   acolhedor e acadêmico: um convite de aula prática
+   IDEA    a capa de um roteiro de aula prática, com a lâmina na bancada
+   PICTURE um campo de microscópio real do jogo, metade sem coloração e metade em HE
+   COLOUR  branco e preto Unicamp; verde e azul como faixas de trabalho; rosa-eosina só no desenho
+   TYPE    Barlow Semi Condensed + Barlow (as do jogo)
+   LAYOUT  logos no topo; título e convite ao lado do microscópio; seções em faixas largas; referências e créditos no fim */
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding:14px max(5vw,16px);background:#fff;border-bottom:1px solid #e3e6e4}
+.logos img{height:64px;width:auto;max-width:100%}
+.logos .ib{height:56px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px) max(5vw,16px);background:#000;color:#fff}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1}
+.hero h1 span{display:block;font-size:.5em;color:#cfd5d2;margin-top:10px;font-family:Barlow,sans-serif;font-weight:500;letter-spacing:0}
+.hero p{font-size:18px;max-width:58ch;color:#e6e9e7;margin:18px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cta a{display:inline-flex;align-items:center;min-height:52px;padding:12px 24px;border-radius:12px;font-weight:700;font-size:18px;text-decoration:none}
+.cta .go{background:#00843d;color:#fff}
+.cta .go:hover{background:#00a04a}
+.cta .alt{border:2px solid #fff;color:#fff}
+.cta a:focus-visible{outline:3px solid #5aa2ff;outline-offset:3px}
+.field{position:relative;width:min(100% - 36px,460px);aspect-ratio:1;margin-inline:auto;border-radius:50%;overflow:hidden;box-shadow:0 0 0 10px #222,0 0 0 13px #00843d,0 0 0 16px #0057a8}
+.field svg{position:absolute;inset:0;width:100%;height:100%}
+.field .vig{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 60px 18px rgba(0,0,0,.5)}
+.flab{display:flex;justify-content:space-between;width:min(100%,460px);margin:22px auto 0;font-size:14px;color:#cfd5d2}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.lead{font-size:18px;max-width:70ch;margin:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.trail{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.trail li{border-top:5px solid var(--ib);padding:10px 0 0}
+.trail li:nth-child(even){border-color:var(--fcm)}
+.trail b{display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:19px}
+.trail span{font-size:15px;color:var(--mute)}
+.goals{margin:0;padding-left:20px;display:grid;gap:8px}
+.green{background:var(--ibbg)}
+.fases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.fase{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
+.fase .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 20px "Barlow Semi Condensed",sans-serif;background:#000}
+.fase:nth-child(2) .n{background:var(--ib)}
+.fase:nth-child(3) .n{background:var(--fcm)}
+.fase h3{font-size:22px}
+.fase p{margin:0;font-size:15px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:10px}
+.how div{border-left:4px solid var(--fcm);padding-left:12px}
+.how b{display:block}
+.refs{margin:0;padding-left:22px;display:grid;gap:12px;max-width:80ch}
+.refs a{color:var(--fcm);overflow-wrap:anywhere}
+.foot{background:#000;color:#cfd5d2;padding:24px max(5vw,16px);font-size:14px;display:grid;gap:8px}
+.foot a{color:#fff}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.trail{grid-template-columns:repeat(2,minmax(0,1fr))}.fases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.logos{justify-content:center}.logos img{height:46px}.logos .ib{height:42px}}
+</style>
+</head>
+<body>
+<header class="logos">
+  <img src="assets/logo-fcm-unicamp.webp" alt="Faculdade de Ciências Médicas e Universidade Estadual de Campinas (Unicamp)">
+  <img class="ib" src="assets/logo-ib.jpg" alt="Instituto de Biologia da Unicamp">
+</header>
+<div class="stripe"></div>
+
+<section class="hero">
+  <div>
+    <h1>HistoLab<span>Da biópsia ao diagnóstico</span></h1>
+    <p>Todo corte histológico que você vê no microscópio começou como um pedaço de tecido de um paciente. Neste jogo você faz o caminho inteiro: coleta, fixa, processa, corta, cora, observa e interpreta. Assim a lâmina deixa de ser uma imagem solta e passa a ter origem, orientação e significado.</p>
+    <div class="cta"><a class="go" href="jogo.html">Começar o jogo</a><a class="alt" href="#fases">Ver as fases</a></div>
+  </div>
+  <div>
+    <div class="field" id="field" role="img" aria-label="Campo de microscópio com pele: à esquerda sem coloração, quase invisível; à direita corada por hematoxilina e eosina"><div class="vig"></div></div>
+    <div class="flab"><span>Sem coloração</span><span>Hematoxilina-eosina</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="two">
+    <div>
+      <h2>A ideia</h2>
+      <p class="lead">Na aula prática, o aluno costuma receber a lâmina pronta. O HistoLab mostra o que vem antes dela e por que cada etapa muda o que se vê: sem fixação o tecido se desfaz; sem coloração ele é transparente; a orientação do bloco decide se as camadas aparecem em sequência. Depois o aluno usa o microscópio virtual para se orientar e, na última fase, descobre que alterações simples, vistas uma a uma, sustentam um diagnóstico complexo.</p>
+    </div>
+    <div>
+      <h2>Objetivos de aprendizagem</h2>
+      <ul class="goals">
+        <li>Reconhecer as etapas da técnica histológica e o motivo de cada uma.</li>
+        <li>Entender a lógica das colorações: hematoxilina (básica) e eosina (ácida), picrosirius para colágeno, azul de toluidina e metacromasia.</li>
+        <li>Orientar-se num corte: achar o epitélio, seguir as camadas, usar os aumentos de 4×, 10× e 40×.</li>
+        <li>Comparar tecido normal e alterado, e ligar os achados histológicos à decisão clínica.</li>
+      </ul>
+    </div>
+  </div>
+  <ol class="trail" aria-label="Etapas percorridas no jogo">
+    <li><b>Biópsia</b><span>Instrumento e profundidade certos para a pergunta clínica</span></li>
+    <li><b>Fixação</b><span>Formol tamponado, volume e tempo</span></li>
+    <li><b>Processamento</b><span>Álcoois, xilol, parafina e bloco</span></li>
+    <li><b>Microtomia</b><span>Orientação e cortes de 4–5 µm</span></li>
+    <li><b>Coloração</b><span>Da parafina à lamínula</span></li>
+    <li><b>Microscopia</b><span>Objetivas, panorâmica e detalhe</span></li>
+    <li><b>Interpretação</b><span>O que cada achado significa</span></li>
+    <li><b>Diagnóstico</b><span>O laudo anatomopatológico</span></li>
+  </ol>
+</section>
+
+<section class="band green" id="fases">
+  <h2>As fases</h2>
+  <p class="lead">Cada fase libera a seguinte. Os acertos rendem pontos e até três estrelas por fase.</p>
+  <div class="fases">
+    <article class="fase"><span class="n">1</span><h3>Pele normal</h3><p>Biópsia por punch, fixação, processamento, microtomia e coloração HE. Compare o corte sem coloração e o corado, e identifique epiderme, derme, hipoderme e anexos.</p></article>
+    <article class="fase"><span class="n">2</span><h3>Intestino grosso</h3><p>Ressecção cirúrgica e as quatro camadas da parede. O mesmo corte em HE, picrosirius (colágeno vermelho) e azul de toluidina (mastócitos e mucinas em púrpura).</p></article>
+    <article class="fase"><span class="n">3</span><h3>Normal vs câncer</h3><p>Lado a lado, cólon normal e adenocarcinoma: arquitetura glandular, atipia nuclear, mitoses atípicas, necrose e invasão da submucosa até o laudo.</p></article>
+  </div>
+</section>
+
+<section class="band">
+  <h2>Como jogar</h2>
+  <div class="how">
+    <div><b>Escolha e justifique</b>Em cada etapa da bancada, escolha uma opção. Toda resposta, certa ou errada, vem com a explicação.</div>
+    <div><b>Use o microscópio</b>Arraste a lâmina para mover o campo e troque as objetivas de 4×, 10× e 40×. Nas fases com várias colorações, alterne entre elas.</div>
+    <div><b>Marque as estruturas</b>Escolha um item da lista e clique na lâmina. Qualquer ocorrência correta conta; se errar, o jogo diz o que você clicou.</div>
+    <div><b>Professores</b>No rodapé do jogo, o modo professor libera todas as fases. Novas fases podem ser adicionadas no arquivo <code>js/phases.js</code>.</div>
+  </div>
+  <p class="note" style="margin-top:16px">Os desenhos são esquemáticos, inspirados em lâminas reais mas não fotográficos. Os casos clínicos são fictícios, para ensino.</p>
+</section>
+
+<section class="band green">
+  <h2>Referências para estudo</h2>
+  <ol class="refs">
+    <li>JUNQUEIRA, L.C.; CARNEIRO, J. <i>Histologia Básica: texto e atlas</i>. 14. ed. Rio de Janeiro, RJ: Guanabara Koogan, 2023.</li>
+    <li>JOAZEIRO, P.P.; PEREIRA, L.A.V.D.; CONSONNI, S.R. <i>Histologia &amp; Microscopia Virtual</i>. Maringá, PR: The Life Press, 2021. Disponível em: <a href="http://www.histologia.com.br">http://www.histologia.com.br</a>.</li>
+  </ol>
+  <div class="cta"><a class="go" href="jogo.html">Começar o jogo</a></div>
+</section>
+
+<footer class="foot">
+  <span>HistoLab · material didático de histologia · Faculdade de Ciências Médicas e Instituto de Biologia, Unicamp.</span>
+</footer>
+
+<script src="js/geom.js"></script>
+<script src="js/tissues.js"></script>
+<script>
+{
+  const f = document.getElementById('field'), T = window.HL && HL.tissues.skin;
+  if (T) {
+    const s = 300, x = 470, y = 20;
+    f.insertAdjacentHTML('afterbegin', `<svg viewBox="${x} ${y} ${s} ${s}" preserveAspectRatio="xMidYMid slice"><defs><clipPath id="half"><rect x="${x + s / 2}" y="${y}" width="${s}" height="${s}"/></clipPath></defs><g>${T.draw('none')}</g><g clip-path="url(#half)">${T.draw('he')}</g><line x1="${x + s / 2}" x2="${x + s / 2}" y1="${y}" y2="${y + s}" stroke="#fff" stroke-width="2"/></svg>`);
+  }
+}
+</script>
+</body>
+</html>

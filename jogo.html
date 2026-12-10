@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HistoLab · jogo</title>
+<meta name="claude:search" content="Jogo educativo de histologia em português: o aluno leva uma biópsia do paciente até a lâmina, escolhendo instrumento, fixador, processamento, microtomia e coloração, e depois identifica estruturas num microscópio virtual com objetivas de 4x, 10x e 40x. Três fases: pele normal, intestino grosso com HE, picrosirius e azul de toluidina, e cólon normal comparado a adenocarcinoma. Desenhos estilizados de tecidos, pontuação e estrelas, em preto, branco, verde e azul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html" title="Voltar à página de entrada" style="color:inherit;text-decoration:none">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="13" fill="#00843d"/><circle cx="20" cy="20" r="13" fill="#0057a8" clip-path="inset(0 0 0 50%)"/><circle cx="16" cy="17" r="4" fill="#000"/><circle cx="25" cy="24" r="3" fill="#fff"/><circle cx="23" cy="14" r="2" fill="#fff"/></svg>
+    <div><h1>HistoLab</h1><small>Da biópsia ao diagnóstico: simulador de preparação histológica</small></div>
+  </a>
+  <div class="hud">
+    <div><span>Pontos</span><b id="hScore">0</b></div>
+    <div><span>Passo</span><b id="hStep">1/1</b></div>
+    <div><span>Estrelas</span><b id="hStars">0/9</b></div>
+  </div>
+</header>
+<div class="stripe"></div>
+<nav class="phases" id="phases" aria-label="Fases"></nav>
+<div class="route" id="route" aria-label="Etapas da fase"></div>
+<main class="main">
+  <section class="stage" id="stage" aria-label="Bancada"></section>
+  <section class="card" id="card" aria-live="polite"><h2>Carregando o laboratório…</h2></section>
+</main>
+<footer>
+  Desenhos esquemáticos, inspirados em lâminas reais mas não fotográficos. Casos clínicos fictícios, para ensino.
+  <div class="row" style="margin-top:8px"><a class="chip" href="index.html#fases" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">Sobre o jogo e referências</a><button class="chip" id="openAll">Modo professor: liberar todas as fases</button><button class="chip" id="reset">Recomeçar do zero</button></div>
+  <div class="row" style="margin-top:12px;gap:20px;background:#fff;padding:8px 12px;border-radius:10px;width:max-content;max-width:100%"><img src="assets/logo-fcm-unicamp.webp" alt="FCM e Unicamp" style="height:40px;width:auto;max-width:100%"><img src="assets/logo-ib.jpg" alt="Instituto de Biologia" style="height:36px;width:auto;max-width:100%"></div>
+</footer>
+<div class="toast" id="toast" hidden></div>
+<script src="js/geom.js"></script>
+<script src="js/tissues.js"></script>
+<script src="js/tissues-colon.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/phases.js"></script>
+<script>
+{ const start = d => window.HL.start(d); window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {}); }
+</script>
+</body>
+</html>
