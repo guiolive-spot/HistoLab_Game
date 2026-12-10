@@ -73,7 +73,10 @@ const FEAT = HL.featLabels = {caliciforme: 'célula caliciforme', mastocito: 'ma
 const S = HL.steps;
 const scene = st => HL.scenes[st.scene] ? HL.scenes[st.scene](st.sceneV ?? st.start) : '';
 const stageFor = (st, ui) => { if (st.tissue) { ui.stage(''); HL.scope(document.getElementById('stage'), st.tissue, st.stain || 'he', {stains: st.stains}); } else ui.stage(scene(st)); };
-S.info = (st, ui) => { stageFor(st, ui); ui.done(); };
+S.info = (st, ui) => {
+  stageFor(st, ui); ui.done();
+  if (st.anim) { ui.body('<div class="row"><button class="btn ghost" id="rep">Ver de novo</button></div>'); ui.$('#rep').onclick = () => stageFor(st, ui); }
+};
 
 S.choice = (st, ui) => {
   stageFor(st, ui);

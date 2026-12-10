@@ -34,6 +34,8 @@ HL.addPhase({
      text: 'O punch gira e desce pela pele. Pare quando o cilindro contiver as três camadas, sem atingir o músculo.',
      q: 'Até que profundidade o punch deve descer?', min: .5, max: 9, step: .5, start: 1, unit: 'mm', ok: [3.5, 7.5],
      msg: {low: 'Raso demais: o cilindro ainda não chegou à hipoderme (tecido adiposo).', high: 'Fundo demais: você chegou ao músculo, desnecessário para esta biópsia.', ok: 'Ótimo. O cilindro contém epiderme, derme e um pouco de hipoderme.'}},
+    {type: 'info', st: 'Biópsia', scene: 'transfer', anim: true, title: 'Da pele para o frasco',
+     text: 'O punch sai com o cilindro de pele: epiderme em cima, derme no meio e um pouco de gordura (hipoderme) embaixo. Na prática, o cilindro é levantado com uma pinça delicada, sem esmagar, e a base é cortada com tesoura. Ele vai na hora para um frasco identificado com o nome do paciente e o local da biópsia. Cada minuto fora do fixador é tempo de autólise.'},
     {type: 'choice', st: 'Fixação', scene: 'jar', sceneV: 15, title: 'Escolha o fixador',
      q: 'Em que líquido o fragmento deve ser colocado logo após a coleta?',
      opts: [

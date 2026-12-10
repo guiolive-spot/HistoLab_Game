@@ -27,6 +27,37 @@ HL.scenes = {
     <ellipse cx="400" cy="190" rx="54" ry="28" fill="none" stroke="#0057a8" stroke-width="3" stroke-dasharray="7 6"/>${T(400, 150, 'Área anestesiada (antebraço)', {c: '#0057a8', s: 16})}
     <g transform="translate(400 ${170 - (v || 0) * 6})"><rect x="-10" y="-120" width="20" height="70" rx="5" fill="#0057a8"/><rect x="-6" y="-52" width="12" height="44" fill="#9aa5a1"/></g>`, '#f4ede8'),
 
+  /* animação: o punch sai do antebraço com o cilindro de pele e o solta no frasco identificado */
+  transfer: () => S(`<style>
+    #tf .a{transform-box:fill-box;animation:6.2s ease-in-out .4s both}
+    #tf .pu{animation-name:tfpu}#tf .sa{transform-origin:center;animation-name:tfsa}#tf .ho{animation-name:tfho}#tf .cap{animation-name:tfcap}#tf .bu{animation-name:tfbu}#tf .rp{transform-origin:center;animation-name:tfrp}#tf .done{animation-name:tfdone}
+    @keyframes tfpu{0%{transform:translate(0,0)}15%{transform:translate(0,-170px)}40%{transform:translate(360px,-170px)}50%,60%{transform:translate(360px,-122px)}78%,100%{transform:translate(470px,-360px)}}
+    @keyframes tfsa{0%{transform:translate(0,0)}15%{transform:translate(0,-170px)}40%{transform:translate(360px,-170px)}50%,55%{transform:translate(360px,-122px) rotate(0)}68%{transform:translate(360px,-10px) rotate(50deg)}76%,100%{transform:translate(360px,8px) rotate(80deg)}}
+    @keyframes tfho{0%,12%{opacity:0}18%,100%{opacity:1}}
+    @keyframes tfrp{0%,61%{opacity:0;transform:scale(.3)}66%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(1.4)}}
+    @keyframes tfbu{0%,66%{opacity:0;transform:translate(0,0)}72%{opacity:1}90%,100%{opacity:0;transform:translate(0,-80px)}}
+    @keyframes tfcap{0%,80%{transform:translate(0,0)}96%,100%{transform:translate(-100px,-147px)}}
+    @keyframes tfdone{0%,92%{opacity:0}100%{opacity:1}}
+    @media(prefers-reduced-motion:reduce){#tf .a{animation:none!important}#tf .pu{transform:translate(470px,-360px)}#tf .sa{transform:translate(360px,8px) rotate(80deg)}#tf .cap{transform:translate(-100px,-147px)}#tf .bu,#tf .rp{opacity:0}}
+  </style><g id="tf">
+    <rect x="30" y="300" width="330" height="8" fill="#d99a76"/><rect x="30" y="308" width="330" height="32" fill="#f2cdb8"/><rect x="30" y="340" width="330" height="40" fill="#ffeab0"/>
+    ${[60, 110, 260, 310].map(x => `<circle cx="${x}" cy="362" r="12" fill="none" stroke="#e8cc7a" stroke-width="2"/>`).join('')}
+    <rect class="a ho" x="190" y="300" width="20" height="46" fill="#9c3d3d"/>
+    ${T(195, 278, 'Antebraço (anestesiado)', {s: 15})}
+    <rect x="520" y="214" width="80" height="160" rx="10" fill="#fff" stroke="#6b7a74" stroke-width="3"/>
+    <g class="a pu"><rect x="186" y="196" width="28" height="64" rx="6" fill="#0057a8"/>${[206, 216, 226, 236, 246].map(y => `<path d="M188 ${y}h24" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`).join('')}<rect x="190" y="258" width="20" height="88" fill="#aab4b0"/><path d="M190 346h20l-2 4h-16z" fill="#7d8985"/></g>
+    <g class="a sa"><rect x="192" y="300" width="16" height="6" fill="#c9785a" stroke="#8a4b3a" stroke-width=".8"/><rect x="192" y="306" width="16" height="28" fill="#eeb7a0" stroke="#8a4b3a" stroke-width=".8"/><rect x="192" y="334" width="16" height="12" fill="#f7cf62" stroke="#8a4b3a" stroke-width=".8"/></g>
+    <rect x="524" y="262" width="72" height="108" rx="7" fill="#cfe6f7" opacity=".4"/>
+    <ellipse class="a rp" cx="560" cy="262" rx="26" ry="5" fill="none" stroke="#5aa2ff" stroke-width="2"/>
+    ${[[548, 352], [566, 344], [556, 360]].map(([x, y]) => `<circle class="a bu" cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#5aa2ff"/>`).join('')}
+    <rect x="520" y="214" width="80" height="160" rx="10" fill="none" stroke="#6b7a74" stroke-width="3"/><rect x="528" y="222" width="8" height="140" rx="4" fill="#fff" opacity=".6"/>
+    <rect x="530" y="226" width="60" height="32" rx="3" fill="#fff" stroke="#999"/>
+    <text x="560" y="239" font-family="Barlow,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#111">Pac. 034</text><text x="560" y="252" font-family="Barlow,sans-serif" font-size="10" text-anchor="middle" fill="#333">pele · antebraço</text>
+    <g class="a cap"><rect x="612" y="342" width="96" height="24" rx="5" fill="#111"/><rect x="612" y="342" width="96" height="6" rx="3" fill="#333"/></g>
+    ${T(560, 196 - 20, 'Frasco identificado', {s: 15})}
+    <g class="a done">${T(400, 60, 'Amostra no frasco. Mas que líquido é esse?', {c: '#00843d', s: 19})}</g>
+  </g>`),
+
   depth: v => { const k = 34, d = v * k, x = 330, y = 70; return S(`${layersBlock(x, y, 300, v)}
     <rect x="${x + 126}" y="${y - 80}" width="48" height="${80 + d}" fill="#9aa5a1" opacity=".55" stroke="#2c3a35" stroke-width="3"/>
     <rect x="${x + 116}" y="${y - 120}" width="68" height="44" rx="6" fill="#0057a8"/>
