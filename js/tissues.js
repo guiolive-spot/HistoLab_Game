@@ -116,14 +116,55 @@ HL.fibers = fibers;
       // músculo eretor do pelo
       m.path(G.smooth(G.ribbon([[fol(250) + 18, 250], [560, 210], [520, 165], [490, 132]], 9), true), 'mus', {j: .05});
       for (let i = 0; i < 9; i++) { const t = i / 9; m.ell(fol(250) + 18 + (490 - fol(250) - 18) * t, 250 - 118 * t, 3.6, .9, -60, 'nuc'); }
-      // glândula sebácea: lóbulos de células espumosas
-      [[648, 190, 20, 16], [652, 226, 18, 15], [676, 206, 14, 13]].forEach(([x, y, rx, ry]) => {
-        const lob = G.blob(R, x, y, rx, ry, R(), .1);
-        m.path(G.smooth(lob), 'cytoD');
-        const ss = G.jgrid(R, x - rx, y - ry, x + rx, y + ry, 6.5, 6.5, (a, b) => ((a - x) / rx) ** 2 + ((b - y) / ry) ** 2 < .8);
-        G.voronoi(ss, [x - rx, y - ry, x + rx, y + ry], 14).forEach((c, i) => { if (c.length > 2) { m.poly(G.shrink(c, .88), 'cytoL', {j: .25}); const [a, b] = ss[i]; m.ell(a, b, 1.2, 1.2, 0, 'nuc'); } });
-        m.feat('sebacea', x, y, Math.max(rx, ry) + 4);
+      // glândula sebácea: cacho de lóbulos (ácinos) ao lado do folículo, com ducto curto que se abre no folículo.
+      // Cada lóbulo: cápsula conjuntiva fina, camada periférica de células germinativas achatadas e basófilas,
+      // sebócitos que crescem e ficam espumosos (citoplasma cheio de vacúolos de lipídio) em direção ao centro,
+      // e no centro células se desfazendo (secreção holócrina) com núcleos picnóticos.
+      // contorno da glândula (convexo), dividido em lóbulos por septos conjuntivos finos
+      const gx = 690, gy = 201, grx = 37, gry = 27, grot = .62, gc = Math.cos(grot), gs = Math.sin(grot);
+      const GW = (u, v) => [gx + u * grx * gc - v * gry * gs, gy + u * grx * gs + v * gry * gc];
+      const gland = Array.from({length: 36}, (_, i) => { const t = i / 36 * 6.283; return GW(Math.cos(t), Math.sin(t)); });
+      const clipC = (poly, clip) => { // recorta poly pelo polígono convexo clip
+        const sg = Math.sign(clip.reduce((acc, p, k) => { const q = clip[(k + 1) % clip.length]; return acc + p[0] * q[1] - q[0] * p[1]; }, 0));
+        let out = poly;
+        for (let k = 0; k < clip.length && out.length > 2; k++) {
+          const A = clip[k], B = clip[(k + 1) % clip.length], side = p => sg * ((B[0] - A[0]) * (p[1] - A[1]) - (B[1] - A[1]) * (p[0] - A[0])), inp = out; out = [];
+          for (let j = 0; j < inp.length; j++) { const P = inp[j], Q = inp[(j + 1) % inp.length], sp = side(P), sq = side(Q); if (sp >= 0) out.push(P); if ((sp < 0) !== (sq < 0)) { const t = sp / (sp - sq); out.push([P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t]); } }
+        }
+        return out;
+      };
+      const inside = (p, poly) => clipC([p, [p[0] + .01, p[1]], [p[0], p[1] + .01]], poly).length > 2;
+      const roundP = poly => { const out = [], n = poly.length, mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; for (let i = 0; i < n; i++) { const a0 = mid(poly[(i + n - 1) % n], poly[i]), c = poly[i], b0 = mid(poly[i], poly[(i + 1) % n]); for (let t = 0; t < 1; t += .2) out.push([(1 - t) ** 2 * a0[0] + 2 * (1 - t) * t * c[0] + t * t * b0[0], (1 - t) ** 2 * a0[1] + 2 * (1 - t) * t * c[1] + t * t * b0[1]]); } return out; };
+      const seeds = [[-.55, -.3], [.08, -.58], [.62, -.08], [.3, .52], [-.38, .42], [.02, .02]].map(([u, v]) => GW(u + (R() - .5) * .16, v + (R() - .5) * .16));
+      const lobP = G.voronoi(seeds, [gx - 60, gy - 60, gx + 60, gy + 60], 120).map(c => clipC(c, gland)).filter(c => c.length > 2).map(c => G.shrink(c, .93));
+      lobP.forEach(l => m.path(G.smooth(G.shrink(l, 1.08)), 'coll', {j: .04}));
+      lobP.forEach(lp => {
+        const lob = roundP(lp);
+        m.path(G.smooth(lp), 'cyto', {j: -.03});
+        // sebócitos: grade irregular dentro do lóbulo
+        const inner = G.shrink(lob, .84), [lx, ly] = G.centroid(lob);
+        const ss = G.jgrid(R, gx - 45, gy - 45, gx + 45, gy + 45, 5.6, 5.1, (x, y) => inside([x, y], inner));
+        G.voronoi(ss, [gx - 50, gy - 50, gx + 50, gy + 50], 16).forEach((c, i) => {
+          const cell = G.shrink(clipC(c, G.shrink(lob, .9)), .94); if (cell.length < 3) return;
+          const [px, py] = ss[i], d = Math.hypot(px - lx, py - ly) / 14;
+          const area = Math.abs(cell.reduce((acc, p, k) => { const q = cell[(k + 1) % cell.length]; return acc + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2, sz = Math.sqrt(area);
+          m.poly(cell, 'cytoL', {j: .12 + Math.max(0, 1 - d) * .1, s: 'cytoD', w: .4});
+          for (let v = 0; v < Math.round(area / 2.3); v++) { const a2 = R() * 6.28, rr = Math.sqrt(R()) * sz * .4; m.ell(px + Math.cos(a2) * rr, py + Math.sin(a2) * rr, .5 + R() * .5, .45 + R() * .45, 0, 'fat', {j: .3}); }
+          if (d < .3 && R() < .5) { m.ell(px, py, .6, .55, 0, 'nuc', {j: -.25}); } // núcleo picnótico (célula se desfazendo)
+          else G.nucleus(m, R, px + (R() - .5) * .6, py + (R() - .5) * .6, 1, .95, 0, {plain: true, var: .12});
+          m.feat('sebacea', px, py, 4.5);
+        });
+        // camada germinativa periférica: células achatadas e basófilas
+        const ring = G.resample(G.shrink(lob, .96), 3.6, true);
+        ring.forEach((p, k) => { const q = ring[(k + 1) % ring.length]; m.ell(p[0], p[1], 1.5, .6, Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.3, 'nuc', {j: (R() - .5) * .15}); });
+        m.feat('sebacea', lx, ly, 10);
       });
+      // ducto sebáceo: sai do cacho e desemboca no infundíbulo do folículo
+      const top = GW(-.86, -.5), dct = [[fol(150) + 12, 150], [646, 156], [(646 + top[0]) / 2, (156 + top[1]) / 2 + 2], top];
+      m.path(G.smooth(G.ribbon(dct, 10), true), 'cyto', {j: -.05});
+      G.resample(dct, 3.2).forEach(p => { m.ell(p[0] - .8, p[1] - 3, 1.5, .9, 35, 'nuc'); m.ell(p[0] + .8, p[1] + 3, 1.5, .9, 35, 'nuc'); });
+      m.path(G.smooth(G.ribbon(dct, 3), true), 'cytoL', {j: .4});
+      G.resample(dct, 3).forEach(p => m.feat('sebacea', p[0], p[1], 6));
       // epiderme: estrato basal, espinhoso, granuloso e córneo
       const band = `M0 ${surf(0) + 18}` + Array.from({length: 81}, (_, i) => `L${i * 10} ${surf(i * 10) + 18}`).join('') + Array.from({length: 161}, (_, i) => `L${800 - i * 5} ${ep(800 - i * 5)}`).join('') + 'Z';
       m.path(band, 'cytoD');
