@@ -6,7 +6,7 @@ mostrar de onde vem o corte histológico e treinar a orientação e a interpreta
 
 **Jogue online: <https://guiolive-spot.github.io/HistoLab_Game/>**
 
-Material didático da Faculdade de Ciências Médicas (FCM) e do Instituto de Biologia (IB) da Unicamp.
+Material didático do Instituto de Biologia (IB) da Unicamp.
 
 ## Como abrir
 
