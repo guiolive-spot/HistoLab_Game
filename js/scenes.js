@@ -40,13 +40,27 @@ HL.scenes = {
     @keyframes tfdone{0%,92%{opacity:0}100%{opacity:1}}
     @media(prefers-reduced-motion:reduce){#tf .a{animation:none!important}#tf .pu{transform:translate(470px,-360px)}#tf .sa{transform:translate(360px,8px) rotate(80deg)}#tf .cap{transform:translate(-100px,-147px)}#tf .bu,#tf .rp{opacity:0}}
   </style><g id="tf">
-    <rect x="30" y="300" width="330" height="8" fill="#d99a76"/><rect x="30" y="308" width="330" height="32" fill="#f2cdb8"/><rect x="30" y="340" width="330" height="40" fill="#ffeab0"/>
-    ${[60, 110, 260, 310].map(x => `<circle cx="${x}" cy="362" r="12" fill="none" stroke="#e8cc7a" stroke-width="2"/>`).join('')}
-    <rect class="a ho" x="190" y="300" width="20" height="46" fill="#9c3d3d"/>
-    ${T(195, 278, 'Antebraço (anestesiado)', {s: 15})}
+    ${T(220, 412, 'Antebraço, face anterior (anestesiado)', {s: 15, bg: '#d4dcd8'})}
     <rect x="520" y="214" width="80" height="160" rx="10" fill="#fff" stroke="#6b7a74" stroke-width="3"/>
+    <defs><linearGradient id="tfsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c9a6"/><stop offset=".55" stop-color="#e2a982"/><stop offset="1" stop-color="#b97a58"/></linearGradient>
+      <linearGradient id="tfdr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9c8f"/><stop offset="1" stop-color="#2b7a6f"/></linearGradient></defs>
+    <path d="M10 372L420 366L432 384H0Z" fill="url(#tfdr)"/>
+    <ellipse cx="225" cy="378" rx="200" ry="6" fill="#1f5c54" opacity=".45"/>
     <g class="a pu"><rect x="186" y="196" width="28" height="64" rx="6" fill="#0057a8"/>${[206, 216, 226, 236, 246].map(y => `<path d="M188 ${y}h24" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>`).join('')}<rect x="190" y="258" width="20" height="88" fill="#aab4b0"/><path d="M190 346h20l-2 4h-16z" fill="#7d8985"/></g>
     <g class="a sa"><rect x="192" y="300" width="16" height="6" fill="#c9785a" stroke="#8a4b3a" stroke-width=".8"/><rect x="192" y="306" width="16" height="28" fill="#eeb7a0" stroke="#8a4b3a" stroke-width=".8"/><rect x="192" y="334" width="16" height="12" fill="#f7cf62" stroke="#8a4b3a" stroke-width=".8"/></g>
+    <g>
+      <path d="M112 322C150 314 178 304 200 300C240 293 300 284 350 283C372 283 392 286 404 290L404 374C330 378 220 378 150 376C130 375 116 370 112 362Z" fill="url(#tfsk)"/>
+      <path d="M118 360C180 368 300 370 404 364L404 374C300 379 190 378 132 372Z" fill="#a86b4b" opacity=".45"/>
+      <path d="M150 314C190 303 260 290 340 286" fill="none" stroke="#fbe0c9" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <path d="M250 330C280 326 320 322 360 322" fill="none" stroke="#7fa3c9" stroke-width="2" opacity=".35"/>
+      <path d="M38 340C44 322 70 314 96 316C108 317 116 320 120 326L122 366C104 372 70 374 50 370C38 366 34 352 38 340Z" fill="url(#tfsk)"/>
+      ${[[40, 344], [36, 352], [38, 360], [44, 367]].map(([x, y], i) => `<path d="M${x + 8} ${y - 6}C${x - 8} ${y - 6} ${x - 12} ${y + 4} ${x + 2} ${y + 6}" fill="#e2a982" stroke="#b97a58" stroke-width="1.5"/>`).join('')}
+      <path d="M70 318C62 306 76 298 90 304C98 308 100 316 96 320" fill="#eab590" stroke="#b97a58" stroke-width="1.5"/>
+      <path d="M112 324C116 336 118 352 114 364" fill="none" stroke="#b97a58" stroke-width="1.5" opacity=".7"/>
+      <path d="M396 278C412 276 440 278 452 284L456 378H398Z" fill="#2c3e70"/><path d="M398 282V378" stroke="#1d2b52" stroke-width="4"/>
+      <ellipse cx="200" cy="300" rx="22" ry="7" fill="none" stroke="#0057a8" stroke-width="2" stroke-dasharray="4 4"/>
+      <ellipse class="a ho" cx="200" cy="300" rx="10" ry="3.4" fill="#8e2b2b"/>
+    </g>
     <rect x="524" y="262" width="72" height="108" rx="7" fill="#cfe6f7" opacity=".4"/>
     <ellipse class="a rp" cx="560" cy="262" rx="26" ry="5" fill="none" stroke="#5aa2ff" stroke-width="2"/>
     ${[[548, 352], [566, 344], [556, 360]].map(([x, y]) => `<circle class="a bu" cx="${x}" cy="${y}" r="3" fill="#fff" stroke="#5aa2ff"/>`).join('')}
@@ -54,7 +68,7 @@ HL.scenes = {
     <rect x="530" y="226" width="60" height="32" rx="3" fill="#fff" stroke="#999"/>
     <text x="560" y="239" font-family="Barlow,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#111">Pac. 034</text><text x="560" y="252" font-family="Barlow,sans-serif" font-size="10" text-anchor="middle" fill="#333">pele · antebraço</text>
     <g class="a cap"><rect x="612" y="342" width="96" height="24" rx="5" fill="#111"/><rect x="612" y="342" width="96" height="6" rx="3" fill="#333"/></g>
-    ${T(560, 196 - 20, 'Frasco identificado', {s: 15})}
+    ${T(560, 412, 'Frasco identificado', {s: 15, bg: '#d4dcd8'})}
     <g class="a done">${T(400, 60, 'Amostra no frasco. Mas que líquido é esse?', {c: '#00843d', s: 19})}</g>
   </g>`),
 
