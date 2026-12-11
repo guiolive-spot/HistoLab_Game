@@ -6,7 +6,7 @@ mostrar de onde vem o corte histológico e treinar a orientação e a interpreta
 
 **Jogue online: <https://guiolive-spot.github.io/HistoLab_Game/>**
 
-Material didático do Instituto de Biologia (IB) da Unicamp.
+Material didático do Instituto de Biologia (IB) da Unicamp, de autoria do Prof. Dr. Guilherme Oliveira Barbosa (Laboratório SPOT).
 
 ## Como abrir
 
@@ -50,6 +50,19 @@ No fim de `js/phases.js`, acrescente um bloco `HL.addPhase({...})` com `id`, `ti
   estrutura registrada no desenho (`m.feat`); toda ocorrência registrada é aceita.
 
 Um tecido novo é criado com `HL.addTissue(id, {w, h, build, regionAt})`, como em `js/tissues-colon.js`.
+
+## Autoria
+
+**Prof. Dr. Guilherme Oliveira Barbosa**
+Professor de Biologia Tecidual (Histologia)
+Departamento de Biologia Estrutural e Funcional
+Laboratório de Sinalização Parácrina na Organização Tecidual (SPOT)
+Instituto de Biologia, Universidade Estadual de Campinas (Unicamp)
+
+### Como citar
+
+BARBOSA, G.O. *HistoLab: da biópsia ao diagnóstico*. Campinas: Instituto de Biologia, Unicamp, 2026.
+Disponível em: <https://guiolive-spot.github.io/HistoLab_Game/>.
 
 ## Referências para estudo
 

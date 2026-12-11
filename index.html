@@ -55,6 +55,9 @@
 .how b{display:block}
 .refs{margin:0;padding-left:22px;display:grid;gap:12px;max-width:80ch}
 .refs a{color:var(--azul);overflow-wrap:anywhere}
+.autor{border-left:5px solid var(--ib);padding:4px 0 4px 18px;display:grid;gap:6px}
+.autor p{margin:0;font-size:17px}
+.autor .nome{font:700 clamp(22px,2.6vw,28px)/1.1 "Barlow Semi Condensed",sans-serif}
 .foot{background:#000;color:#cfd5d2;padding:24px max(5vw,16px);font-size:14px;display:grid;gap:8px}
 .foot a{color:#fff}
 @media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.trail{grid-template-columns:repeat(2,minmax(0,1fr))}.fases{grid-template-columns:minmax(0,1fr)}}
@@ -129,6 +132,15 @@
   <p class="note" style="margin-top:16px">Os desenhos são esquemáticos, inspirados em lâminas reais mas não fotográficos. Os casos clínicos são fictícios, para ensino.</p>
 </section>
 
+<section class="band" id="autoria">
+  <h2>Autoria</h2>
+  <div class="autor">
+    <p class="nome">Prof. Dr. Guilherme Oliveira Barbosa</p>
+    <p>Professor de Biologia Tecidual (Histologia)<br>Departamento de Biologia Estrutural e Funcional<br>Laboratório de Sinalização Parácrina na Organização Tecidual (SPOT)<br>Instituto de Biologia, Universidade Estadual de Campinas (Unicamp)</p>
+  </div>
+  <p class="note" style="margin-top:14px">Como citar: BARBOSA, G.O. <i>HistoLab: da biópsia ao diagnóstico</i>. Campinas: Instituto de Biologia, Unicamp, 2026. Disponível em: https://guiolive-spot.github.io/HistoLab_Game/.</p>
+</section>
+
 <section class="band green">
   <h2>Referências para estudo</h2>
   <ol class="refs">
@@ -139,7 +151,7 @@
 </section>
 
 <footer class="foot">
-  <span>HistoLab · material didático de histologia · Instituto de Biologia, Unicamp.</span>
+  <span>HistoLab · material didático de histologia · Prof. Dr. Guilherme Oliveira Barbosa · Laboratório SPOT, Departamento de Biologia Estrutural e Funcional, Instituto de Biologia, Unicamp.</span>
 </footer>
 
 <script src="js/geom.js"></script>
